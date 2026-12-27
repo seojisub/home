@@ -67,7 +67,7 @@ function start(){
 
  // 칠판 안에서 릴스 장면 재생 (지금 보는 칠판만)
  const vids={};let vcur=-2;const play=i=>{if(i===vcur)return;vcur=i;for(const k in vids)vids[k].pause();const h=bs[i];if(!h||!D[i].v||calm)return;let v=vids[i];
-  if(!v){v=vids[i]=document.createElement('video');v.src=B+`c-v${D[i].c}.mp4`;v.muted=v.loop=v.playsInline=true;v.preload='auto';const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;
+  if(!v){v=vids[i]=document.createElement('video');v.crossOrigin='anonymous';v.src=B+`c-v${D[i].c}.mp4`;v.muted=v.loop=v.playsInline=true;v.preload='auto';const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;
    v.addEventListener('playing',()=>{h.userData.vid=1;h.userData.mt.map=t;h.userData.mt.color.set('#fff');h.userData.mt.needsUpdate=true},{once:true})}
   v.play().catch(()=>{})};
  // 목포 북항
