@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from './GLTFLoader.js';
 import {RoomEnvironment} from './RoomEnvironment.js';
 import {RoundedBoxGeometry} from './RoundedBoxGeometry.js';
+const B=new URL('./',import.meta.url).href;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
@@ -37,7 +38,7 @@ function start(){
  const me=new T.Group;sc.add(me);const uP={value:calm?9:-.05},act={};let mx,head,base,shot,ready=0,t0=0;
  const st=$('#st');st.textContent=TXT('ui.load');
  const L=new GLTFLoader;
- L.load('m-me.glb',g=>{
+ L.load(B+'m-me.glb',g=>{
   const o=g.scene;o.scale.setScalar(H);me.add(o,shadow(1.05,.8));
   o.traverse(n=>{if(n.name==='mixamorigHead')head=n;if(n.isMesh){n.frustumCulled=false;
    const m=n.material;m.roughness=.92;m.metalness=0;
@@ -62,18 +63,18 @@ function start(){
  const bs=D.map(d=>{const h=new T.Group,b=new T.Group;b.position.y=BH/2+.1;const f=new T.Mesh(fr,wood),mt=new T.MeshStandardMaterial({color:'#24473f',roughness:.95}),p=new T.Mesh(fa,mt);p.position.z=.063;const t=new T.Mesh(tr,wood);t.position.set(0,-BH/2-.05,.12);b.add(f,p,t);
   cm.forEach((m,i)=>{const c=new T.Mesh(ck,m);c.rotation.z=Math.PI/2;c.position.set(-.3+i*.17,-BH/2-.012,.14);b.add(c)});
   h.add(b);h.userData={b,mt,c:d.c,sh:shadow(1.7,.7)};h.add(h.userData.sh);boards.add(h);return h});
- const tex=i=>{const h=bs[i];if(!h||h.userData.on)return;h.userData.on=1;tl.load(`c-${h.userData.c||14}.jpg`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(h.userData.vid)return;h.userData.mt.map=t;h.userData.mt.color.set('#fff');h.userData.mt.needsUpdate=true})};
+ const tex=i=>{const h=bs[i];if(!h||h.userData.on)return;h.userData.on=1;tl.load(B+`c-${h.userData.c||14}.jpg`,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(h.userData.vid)return;h.userData.mt.map=t;h.userData.mt.color.set('#fff');h.userData.mt.needsUpdate=true})};
 
  // 칠판 안에서 릴스 장면 재생 (지금 보는 칠판만)
  const vids={};let vcur=-2;const play=i=>{if(i===vcur)return;vcur=i;for(const k in vids)vids[k].pause();const h=bs[i];if(!h||!D[i].v||calm)return;let v=vids[i];
-  if(!v){v=vids[i]=document.createElement('video');v.src=`c-v${D[i].c}.mp4`;v.muted=v.loop=v.playsInline=true;v.preload='auto';const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;
+  if(!v){v=vids[i]=document.createElement('video');v.src=B+`c-v${D[i].c}.mp4`;v.muted=v.loop=v.playsInline=true;v.preload='auto';const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;
    v.addEventListener('playing',()=>{h.userData.vid=1;h.userData.mt.map=t;h.userData.mt.color.set('#fff');h.userData.mt.needsUpdate=true},{once:true})}
   v.play().catch(()=>{})};
  // 목포 북항
  const port=new T.Group;port.visible=false;sc.add(port);
  const sea=new T.Mesh(new T.CylinderGeometry(1.35,1.35,.12,72),new T.MeshStandardMaterial({color:'#0c8599',roughness:.35}));sea.position.y=.06;port.add(sea);
  let boat,asked=0;const fit=(o,h)=>{const b=new T.Box3().setFromObject(o),s=h/(b.max.y-b.min.y);o.scale.setScalar(s);const c=b.getCenter(new T.Vector3);o.position.set(-c.x*s,-b.min.y*s,-c.z*s);const g=new T.Group;g.add(o);port.add(g);return g};
- const ask=()=>{if(asked++)return;L.load('m-lighthouse.glb',g=>{fit(g.scene,1.25).position.set(-.35,.1,-.35)});L.load('m-bridge_tower.glb',g=>{fit(g.scene,1.5).position.set(.55,.05,-.55)});L.load('m-fishing_boat.glb',g=>{boat=fit(g.scene,.55);boat.position.set(.3,.08,.65)})};
+ const ask=()=>{if(asked++)return;L.load(B+'m-lighthouse.glb',g=>{fit(g.scene,1.25).position.set(-.35,.1,-.35)});L.load(B+'m-bridge_tower.glb',g=>{fit(g.scene,1.5).position.set(.55,.05,-.55)});L.load(B+'m-fishing_boat.glb',g=>{boat=fit(g.scene,.55);boat.position.set(.3,.08,.65)})};
 
  // 구간별 자리: x는 화면 반너비 비율
  const P={home:{x:.52,y:0,s:1.12,r:-.18},about:{x:-.56,y:0,s:1.06,r:.3},work:{x:-.74,y:0,s:.92,r:1.05},class:{x:.8,y:-.1,s:.8,r:-.35},contact:{x:-.42,y:0,s:1.1,r:.2},cc:{x:1.9,y:0,s:.8,r:-.6},tools:{x:1.9,y:0,s:.8,r:-.6},ask:{x:-1.9,y:0,s:.8,r:.6}};
