@@ -468,7 +468,7 @@ const E=[
  did:['현지 직원 역할을 맡아 상황극이 됐어요.','길게 말하지 않아서 내가 말할 차례가 생겼어요.','한꺼번에 다 고치지 않아 말이 끊기지 않았어요.'],
  fail:['듣는 언어가 한국어로 맞춰져 있으면 다른 말을 잘못 들을 수 있어요. 운전 중에는 쓰지 마세요.'],facts:[['쓴 것','클로드 음성 대화'],['언제','12월 20일']],tags:'일본어 영어 회화 여행 말하기 연습 외국어',
  tpl:'너는 내 여행 회화 파트너야. 나는 【일본 후쿠오카】 여행을 앞두고 있고, 실력은 【오래 안 써서 녹슨 중급】이야. 【식당 주문】 상황극을 해 줘. 한 번에 한두 문장만 말하고 내 대답을 기다려 줘. 실수는 한 번에 한두 개만 고쳐 줘.',lab:['어디로 가나요','내 실력','어떤 상황']},
-{id:'laundry',f:7,t:'세탁 라벨을 찍어 보냈더니',b:'laundry-b.jpg',mode:'one',ta:'',
+{id:'laundry',f:7,t:'세탁 라벨을 찍어 보냈더니',b:'laundry-b.jpg',mode:'one',ta:'',tb:'보낸 사진',
  say:[['구스다운 세탁하려고 하는데 '],['그냥 뒤집어서 빤 다음에 건조기 돌려도 되지',1],[' → '],['(라벨 사진) 이것도 같이 빨아도 돼?',2]],got:'라벨 사진 한 장에 5~13초 만에, 옷마다 세탁과 건조가 되는지 답이 왔어요.',
  did:['처음에는 상표만 듣고 건조하면 안 된다고 했어요.','라벨을 보내자 답이 달라졌어요. 같은 상표라도 옷마다 표시가 달랐어요.'],
  fail:['말로만 물었을 때의 답은 틀릴 수 있어요. 옷은 라벨을 찍어 보내는 편이 정확해요.'],facts:[['쓴 것','클로드'],['걸린 시간','한 장에 5~13초']],tags:'세탁 빨래 라벨 건조기 옷 사진 생활',
@@ -495,7 +495,7 @@ $('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==
 
 /* 사전 */
 const card=e=>{const im=[e.id==='character'?'':e.a,e.b,e.c].filter(Boolean),fit=/char|sign/.test(e.b||'');
- return `<li><a href="#ex-${e.id}">${im.length?`<div class="pic ${fit?'fit':''}">${im.map((x,i)=>`<img loading="lazy" style="object-position:${e.pos||'top'}" src="${I(x)}" alt="${im.length===2&&!i?'말하기 전':'나온 결과'}">`).join('')}</div>`:`<div class="pic none"><b>${e.num}</b><span>${e.numt}</span></div>`}<div class="tx"><p class="say">“${esc(txt(e))}”</p><p class="got">${esc(e.got)}</p><p class="meta"><span>${F[e.f]}</span>${e.s?`<span class="skill">${esc(e.s)}</span>`:''}</p></div></a></li>`};
+ return `<li><a href="#ex-${e.id}">${im.length?`<div class="pic ${fit?'fit':''}">${im.map((x,i)=>`<img loading="lazy" style="object-position:${e.pos||'top'}" src="${I(x)}" alt="${im.length===2?(i?e.tb:e.ta):e.mode==='one'&&e.tb||'나온 결과'}">`).join('')}</div>`:`<div class="pic none"><b>${e.num}</b><span>${e.numt}</span></div>`}<div class="tx"><p class="say">“${esc(txt(e))}”</p><p class="got">${esc(e.got)}</p><p class="meta"><span>${F[e.f]}</span>${e.s?`<span class="skill">${esc(e.s)}</span>`:''}</p></div></a></li>`};
 function dict(){const w=term.toLowerCase().split(/\s+/).filter(Boolean);
  const base=E.filter(e=>(!kind||(kind==='s')===!!e.s)&&w.every(x=>[e.t,txt(e),e.got,e.tags,F[e.f],e.s||'',e.tpl].join(' ').toLowerCase().includes(x)));
  const r=base.filter(e=>fld<0||e.f===fld);
@@ -523,7 +523,7 @@ function stage(e){const f=(s,t,c='')=>`<figure class="${c}"><img src="${I(s)}" a
  if(e.mode==='duo')return `<div class="shots duo">${f(e.a,e.ta)}${f(e.b,e.tb)}</div>`;
  if(e.mode==='tri')return `<div class="shots tri">${f(e.a,e.ta)}${f(e.b,e.tb)}${f(e.c,e.tc)}</div>`;
  if(e.mode==='stack')return `<div class="shots">${f(e.a,e.ta,'wide')}${f(e.b,e.tb,'wide')}</div>`;
- if(e.mode==='one')return `<div class="shots">${f(e.b,'나온 결과','wide')}</div>`;
+ if(e.mode==='one')return `<div class="shots">${f(e.b,e.tb||'나온 결과','wide')}</div>`;
  return `<div class="big none"><b>${e.num}</b><span>${e.numt}</span></div>`}
 function ex(e){let n=0;const parts=e.tpl.split(/【(.+?)】/),v=$('#v-ex');
  v.innerHTML=`<article class="band ex"><a class="back" href="#dictionary">← 사전으로</a>
