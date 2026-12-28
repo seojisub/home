@@ -14,7 +14,7 @@ let cur=-1;
 const show=i=>{if(i===cur)return;cur=i;pans.forEach((p,k)=>p.classList.toggle('on',k===i));$('#cnt').textContent=`${i+1} / ${N}`};
 show(0);
 $$('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(D[b.dataset.n].p);b.textContent=TXT('ui.copied')}catch{b.textContent=TXT('ui.copyfail')}setTimeout(()=>b.textContent=TXT('ui.copy'),1800)});
-const secs=$$('section'),links=$$('#sn [data-go]'),NM={about:'about',work:'work',class:'class',cc:'cc',tools:'cc',ask:'ask',contact:'ask'};
+const secs=$$('section'),links=$$('#sn [data-go]'),NM={about:'about',work:'work',book:'book',class:'class',cc:'cc',tools:'cc',ask:'ask',contact:'ask'};
 
 let gl;try{gl=new T.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'})}catch{}
 const progress=()=>{const r=road.getBoundingClientRect();return -r.top/(r.height-innerHeight)};
@@ -76,9 +76,12 @@ function start(){
  let boat,asked=0;const fit=(o,h)=>{const b=new T.Box3().setFromObject(o),s=h/(b.max.y-b.min.y);o.scale.setScalar(s);const c=b.getCenter(new T.Vector3);o.position.set(-c.x*s,-b.min.y*s,-c.z*s);const g=new T.Group;g.add(o);port.add(g);return g};
  const ask=()=>{if(asked++)return;L.load(B+'m-lighthouse.glb',g=>{fit(g.scene,1.25).position.set(-.35,.1,-.35)});L.load(B+'m-bridge_tower.glb',g=>{fit(g.scene,1.5).position.set(.55,.05,-.55)});L.load(B+'m-fishing_boat.glb',g=>{boat=fit(g.scene,.55);boat.position.set(.3,.08,.65)})};
 
+ // 책: 누르면 book/ 이 열린다
+ const tomes=new T.Group;tomes.visible=false;sc.add(tomes);{const tx=u=>{const t=tl.load(B+u);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.MeshStandardMaterial({map:t,roughness:.6})},w=new T.MeshStandardMaterial({color:'#f3f5f4',roughness:.7}),pg=new T.MeshStandardMaterial({color:'#e9e4d6',roughness:1}),b=new T.Mesh(new T.BoxGeometry(1,1.48,.13),[pg,tx('book/img/spine.jpg'),pg,pg,tx('book/img/cover.jpg'),w]);b.position.y=.74;tomes.add(b,shadow(1.7,.8))}
+
  // 구간별 자리: x는 화면 반너비 비율
- const P={home:{x:.52,y:0,s:1.12,r:-.18},about:{x:-.56,y:0,s:1.06,r:.3},work:{x:-.74,y:0,s:.92,r:1.05},class:{x:.8,y:-.1,s:.8,r:-.35},contact:{x:-.42,y:0,s:1.1,r:.2},cc:{x:1.9,y:0,s:.8,r:-.6},tools:{x:1.9,y:0,s:.8,r:-.6},ask:{x:-1.9,y:0,s:.8,r:.6}};
- const M={home:{x:.06,y:.56,s:.76,r:-.1},about:{x:0,y:.72,s:.62,r:.2},work:{x:-.62,y:.5,s:.52,r:1.12},class:{x:2.4,y:.72,s:.5,r:-.4},contact:{x:0,y:.72,s:.62,r:.15},cc:{x:2.4,y:.5,s:.5,r:-.6},tools:{x:2.4,y:.5,s:.5,r:-.6},ask:{x:-2.4,y:.5,s:.5,r:.6}};
+ const P={home:{x:.52,y:0,s:1.12,r:-.18},about:{x:-.56,y:0,s:1.06,r:.3},work:{x:-.74,y:0,s:.92,r:1.05},book:{x:-.78,y:0,s:.92,r:.45},class:{x:.8,y:-.1,s:.8,r:-.35},contact:{x:-.42,y:0,s:1.1,r:.2},cc:{x:1.9,y:0,s:.8,r:-.6},tools:{x:1.9,y:0,s:.8,r:-.6},ask:{x:-1.9,y:0,s:.8,r:.6}};
+ const M={home:{x:.06,y:.56,s:.76,r:-.1},about:{x:0,y:.72,s:.62,r:.2},work:{x:-.62,y:.5,s:.52,r:1.12},book:{x:-.62,y:.72,s:.46,r:.35},class:{x:2.4,y:.72,s:.5,r:-.4},contact:{x:0,y:.72,s:.62,r:.15},cc:{x:2.4,y:.5,s:.5,r:-.6},tools:{x:2.4,y:.5,s:.5,r:-.6},ask:{x:-2.4,y:.5,s:.5,r:.6}};
  const now={x:.5,y:0,s:1,r:0},mouse={x:0,y:0},look={x:0,y:0};
  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1},{passive:true});
  const v=new T.Vector3;
@@ -89,7 +92,7 @@ function start(){
   requestAnimationFrame(tick);if(document.hidden)return;
   const dt=Math.min(.2,(n-last)/1000);last=n;const e=k=>first||calm?1:1-Math.exp(-k*dt);
   const id=secs[nav()].id,q=(tall?M:P)[id];
-  if(id!==sec){sec=id;if(ready&&(uP.value>2||calm)){to({home:'standing_relax',about:'fold_arms',work:'walk',class:'wait',contact:'standing_relax'}[id]);if(id==='contact')setTimeout(()=>sec==='contact'&&once('greet_04'),700)}}
+  if(id!==sec){sec=id;if(ready&&(uP.value>2||calm)){to({home:'standing_relax',about:'fold_arms',work:'walk',book:'fold_arms',class:'wait',contact:'standing_relax'}[id]);if(id==='contact')setTimeout(()=>sec==='contact'&&once('greet_04'),700)}}
   for(const k in now)now[k]=mix(now[k],q[k],e(k==='r'?5:4.2));
   me.position.set(now.x*hw,now.y,.45);me.scale.setScalar(now.s);
   if(ready){
@@ -113,6 +116,9 @@ function start(){
   // 북항
   const cr=$('#class').getBoundingClientRect(),cv=cr.top<innerHeight*1.4&&cr.bottom>-200;if(cv)ask();port.visible=cv;
   if(cv){const c=cl((innerHeight-cr.top)/(cr.height+innerHeight)),off=(cr.top+cr.height/2-innerHeight/2)/innerHeight;port.position.set((tall?-.18:.4)*hw,(tall?.78:.08)-(tall?cr.top/innerHeight*1.5*hh:off*2*hh*.9),-.9);port.scale.setScalar(tall?.62:.98);port.rotation.y=-1.1+c*2.2;if(boat&&!calm){boat.position.y=.07+Math.sin(n*.0016)*.02;boat.rotation.z=Math.sin(n*.0012)*.04}}
+  // 책
+  const br=$('#book').getBoundingClientRect(),bv=br.top<innerHeight&&br.bottom>0;tomes.visible=bv;
+  if(bv){const off=(br.top+br.height/2-innerHeight/2)/innerHeight;tomes.position.set((tall?.22:-.3)*hw,(tall?.78:.06)-(tall?br.top/innerHeight*1.5*hh:off*2*hh*.9),0);tomes.scale.setScalar(tall?.5:1.02);tomes.rotation.y=.5-off*.5+(calm?0:look.x*.2)}
   gl.render(sc,cam);first=0;
  };
  requestAnimationFrame(tick);
