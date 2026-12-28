@@ -91,3 +91,6 @@ dialog{width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margi
 .labs .lock{grid-column:1/-1;margin-bottom:0!important}
 .photo button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.photo+.photo{margin-top:-.4em}
 #zoom{width:min(1640px,calc(100vw - 24px))}.zw{overflow:auto;max-height:calc(100dvh - 130px)}.zw img{display:block;width:100%;height:auto}@media(max-width:859px){.zw img{width:auto;max-width:none;height:calc(100dvh - 150px)}}
+.photo.tall button{width:min(100%,340px);margin-inline:auto}.photo.tall img{height:auto}
+.zw.pt img{width:min(100%,640px);height:auto;margin-inline:auto}.zw.full img{width:1240px;max-width:none;height:auto;margin-inline:auto}
+.photo.tall img{border:1px solid rgba(90,110,110,.35);border-radius:10px}

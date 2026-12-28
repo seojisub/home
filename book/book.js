@@ -23,7 +23,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  if(b.matches('[data-toc]')){sections();dlg.showModal()}
  else if(b.matches('[data-close]')){b.closest('dialog').close()}
- else if(b.dataset.zoom!==undefined){const i=$('img',b),z=$('#zoom');$('img',z).src=i.src;$('img',z).alt=i.alt;z.showModal()}
+ else if(b.dataset.zoom!==undefined){const i=$('img',b),z=$('#zoom');$('img',z).src=i.src;$('img',z).alt=i.alt;$('.zw',z).className='zw'+(i.width/i.height<1?' pt':+i.getAttribute('width')<1300?' full':'');z.showModal();$('.zw',z).scrollTo(0,0)}
  else if(b.dataset.play){$('#play iframe').src=b.dataset.play;play.showModal()}
  else if(b.dataset.act){const g=b.closest('[data-g],.pick');g&&$$('[data-act]',g).forEach(x=>(g.dataset.multi===undefined||x===b)&&x.setAttribute('aria-pressed',x===b));toWin(b);stage?.act?.(b.dataset.act,b);acts[b.dataset.act]?.(b)}
  else if(b.closest('#toc')&&b.hash)dlg.close();
