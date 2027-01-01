@@ -38,10 +38,10 @@ function start(){
  const me=new T.Group;sc.add(me);const uP={value:calm?9:-.05},act={};let mx,head,base,shot,ready=0,t0=0;
  const st=$('#st');st.textContent=TXT('ui.load');
  const L=new GLTFLoader;
- // 체포하겠어 춤 (dance.json: 130BPM 16박, 뼈대 회전값)
- const dance=fetch(B+'dance.json').then(r=>r.ok?r.json():null).then(j=>j&&new T.AnimationClip('arrest',j.d,[new T.VectorKeyframeTrack('mixamorigHips.position',j.t,j.p),...Object.entries(j.q).map(([n,v])=>new T.QuaternionKeyframeTrack(`mixamorig${n}.quaternion`,j.t,v))])).catch(()=>null);
- const DANCE=calm?'standing_relax':'arrest';
- L.load(B+'m-me.glb',async g=>{const dc=await dance;
+ // 차분한 발표 동작 (pt.json: 14초, 뼈대 회전값)
+ const talk=fetch(B+'pt.json').then(r=>r.ok?r.json():null).then(j=>j&&new T.AnimationClip('talk',j.d,[new T.VectorKeyframeTrack('mixamorigHips.position',j.t,j.p),...Object.entries(j.q).map(([n,v])=>new T.QuaternionKeyframeTrack(`mixamorig${n}.quaternion`,j.t,v))])).catch(()=>null);
+ const TALK=calm?'standing_relax':'talk';
+ L.load(B+'m-me.glb',async g=>{const dc=await talk;
   const o=g.scene;o.scale.setScalar(H);me.add(o,shadow(1.05,.8));
   o.traverse(n=>{if(n.name==='mixamorigHead')head=n;if(n.isMesh){n.frustumCulled=false;
    const m=n.material;m.roughness=.92;m.metalness=0;
@@ -53,7 +53,7 @@ function start(){
   hold.add(wire);
   mx=new T.AnimationMixer(o);g.animations.forEach(a=>act[a.name]=mx.clipAction(a));
   act.walk.timeScale=0;for(const k of['greet_04','greet_01']){act[k].setLoop(T.LoopOnce);act[k].clampWhenFinished=true}
-  if(dc){act.arrest=mx.clipAction(dc);act.arrest1=mx.clipAction(dc.clone());act.arrest1.setLoop(T.LoopOnce);act.arrest1.clampWhenFinished=true}else{act.arrest=act.standing_relax;act.arrest1=act.greet_04}
+  if(dc){act.talk=mx.clipAction(dc);act.talk1=mx.clipAction(dc.clone());act.talk1.setLoop(T.LoopOnce);act.talk1.clampWhenFinished=true}else{act.talk=act.standing_relax;act.talk1=act.greet_04}
   mx.addEventListener('finished',e=>{if(e.action===shot){shot=null;base&&(base.reset().play(),base.crossFadeFrom(e.action,.5))}});
   ready=1;t0=performance.now();st.textContent='';window.READY=1;
  },e=>{if(e.total)st.textContent=`${TXT('ui.load')} ${Math.min(99,Math.round(e.loaded/e.total*100))}%`},()=>{st.textContent=TXT('ui.loadfail')});
@@ -89,23 +89,23 @@ function start(){
  const now={x:.5,y:0,s:1,r:0},mouse={x:0,y:0},look={x:0,y:0};
  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1},{passive:true});
  const v=new T.Vector3;
- addEventListener('click',e=>{if(!ready||e.target.closest('a,button'))return;v.set(me.position.x,.9*now.s+me.position.y,0).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;if(Math.abs(e.clientX-x)<innerHeight*.13*now.s&&Math.abs(e.clientY-y)<innerHeight*.4*now.s)base!==act.arrest&&once('arrest1')});
+ addEventListener('click',e=>{if(!ready||e.target.closest('a,button'))return;v.set(me.position.x,.9*now.s+me.position.y,0).project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;if(Math.abs(e.clientX-x)<innerHeight*.13*now.s&&Math.abs(e.clientY-y)<innerHeight*.4*now.s)base!==act.talk&&once('talk1')});
 
  let last=performance.now(),pr=0,sec='',first=1;
  const tick=n=>{
   requestAnimationFrame(tick);if(document.hidden)return;
   const dt=Math.min(.2,(n-last)/1000);last=n;const e=k=>first||calm?1:1-Math.exp(-k*dt);
   const id=secs[nav()].id,q=(tall?M:P)[id];
-  if(id!==sec){sec=id;if(ready){to({home:DANCE,about:'fold_arms',work:'walk',book:'fold_arms',class:'wait',contact:DANCE}[id])}}
+  if(id!==sec){sec=id;if(ready){to({home:TALK,about:'fold_arms',work:'walk',book:'fold_arms',class:'wait',contact:TALK}[id])}}
   for(const k in now)now[k]=mix(now[k],q[k],e(k==='r'?5:4.2));
   me.position.set(now.x*hw,now.y,.45);me.scale.setScalar(now.s);
   if(ready){
    if(!calm&&uP.value<3){const a=(n-t0)/2600;uP.value=a<1?-.05+a*2.75:4}
-   if(!base){to({work:'walk',about:'fold_arms',class:'wait'}[sec]||DANCE)}
+   if(!base){to({work:'walk',about:'fold_arms',class:'wait'}[sec]||TALK)}
    act.walk.time=((pr*N*1.05)%1+1)%1*act.walk.getClip().duration;
    mx.update(calm?0:dt);
    look.x=mix(look.x,mouse.x,e(3));look.y=mix(look.y,mouse.y,e(3));
-   if(head&&!calm&&sec!=='work'&&!shot&&base!==act.arrest){head.rotation.y+=cl(look.x-now.x*.6,-.8,.8)*.45;head.rotation.x+=look.y*.16}
+   if(head&&!calm&&sec!=='work'&&!shot){head.rotation.y+=cl(look.x-now.x*.6,-.8,.8)*.45;head.rotation.x+=look.y*.16}
   }
   // 칠판 길
   const raw=progress(),rr=road.getBoundingClientRect(),near=rr.top<innerHeight&&rr.bottom>0,sy=(Math.max(0,rr.top)+Math.min(0,rr.bottom-innerHeight))/innerHeight*2*hh;boards.position.y=-sy;boards.visible=near;if(!near)play(-1);pr=mix(pr,cl(raw,-.1,1.05),e(9));
