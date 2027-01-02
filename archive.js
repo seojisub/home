@@ -1,0 +1,47 @@
+// 자료 목록. 이 파일만 고치면 홈페이지 "번호로 자료 찾기" 카드가 바뀝니다.
+// 새 자료는 맨 아래에 한 줄 추가하세요. no(릴스 번호)와 reel(릴스 주소)은 꼭 필요합니다.
+// blog: 발행한 블로그 글 주소. 비워 두면 [블로그에서 자세히] 버튼이 숨겨집니다.
+// title, desc: 비워도 카드는 생깁니다. cat: 업무경감, 수업자료, 3D·웹앱, AI 활용 가운데 골라 넣습니다.
+// tool: 검색에만 쓰는 도구 이름입니다.
+window.ARCHIVE_SURVEY = "https://naver.me/GFstmtpq";
+window.ARCHIVE = [
+  {no:1, title:"일일교육안내 만들기", desc:"오늘 일정을 붙여 넣으면 메신저용 안내문이 나옵니다.", cat:["업무경감"], tool:"제미나이",
+   reel:"https://www.instagram.com/seojisub/reel/DgpP1_WqQPp/",
+   blog:"https://blog.naver.com/seojisub/224507598150"},
+  {no:2, title:"학교일지에 일정 넣기", desc:"메신저 안내를 복사해 구글 시트에 바로 넣습니다.", cat:["업무경감"], tool:"구글 시트 속 Gemini",
+   reel:"https://www.instagram.com/seojisub/reel/DhPiTFIK594/",
+   blog:"https://blog.naver.com/seojisub/224526700520"},
+  {no:3, title:"방학 계획서 취합 시트", desc:"담당 선생님 확인을 시트 한 곳에서 받습니다.", cat:["업무경감"], tool:"클로드",
+   reel:"https://www.instagram.com/seojisub/reel/DhU1KeyhQP4/",
+   blog:"https://blog.naver.com/seojisub/224527762431"},
+  {no:4, title:"전보 학교 비교", desc:"출퇴근 거리와 공시 자료로 후보 학교를 비교합니다.", cat:["업무경감"], tool:"뮤즈, ChatGPT, 제미나이, 클로드",
+   reel:"https://www.instagram.com/seojisub/reel/Dg_rjP1q6Hx/",
+   blog:"https://blog.naver.com/seojisub/224518737493"},
+  {no:5, title:"출장 동선 비교표", desc:"갈 때와 올 때 경로를 표로 비교합니다.", cat:["업무경감"], tool:"어사이드",
+   reel:"https://www.instagram.com/seojisub/reel/DhF1tR5KyRZ/",
+   blog:"https://blog.naver.com/seojisub/224512504694"},
+  {no:6, title:"설문 3종을 네이버폼으로", desc:"코덱스가 어사이드에 일을 넘겨 설문과 QR 코드까지 만들었습니다.", cat:["업무경감"], tool:"코덱스, 어사이드",
+   reel:"https://www.instagram.com/seojisub/reel/DgmaYxRKXyq/",
+   blog:"https://blog.naver.com/seojisub/224506182753"},
+  {no:7, title:"아이폰 알림 정리", desc:"알림이 켜진 앱을 178개에서 123개로 줄였습니다.", cat:["AI 활용"], tool:"클로드 컴퓨터 사용",
+   reel:"https://www.instagram.com/seojisub/reel/DhzuvYKBKWM/",
+   blog:"https://blog.naver.com/seojisub/224530666645"},
+  {no:8, title:"폰으로 집 컴퓨터 움직이기", desc:"휴대폰에서 한 줄을 보내면 집 컴퓨터가 일합니다.", cat:["AI 활용"], tool:"클로드 컴퓨터 사용",
+   reel:"https://www.instagram.com/seojisub/reel/DhxJ_mXBcth/",
+   blog:"https://blog.naver.com/seojisub/224530664196"},
+  {no:9, title:"AI 스킬 설치 전 점검", desc:"남이 만든 스킬을 실행하지 않고 읽기만 해서 살펴봅니다.", cat:["AI 활용"], tool:"클로드, 코덱스",
+   reel:"https://www.instagram.com/seojisub/reel/DhZXfV5Kd3g/",
+   blog:"https://blog.naver.com/seojisub/224531324346"},
+  {no:10, title:"매진된 KTX 표 찾기", desc:"예매 직전까지 맡기고, 결제는 직접 했습니다.", cat:["AI 활용"], tool:"어사이드",
+   reel:"https://www.instagram.com/seojisub/reel/Dg3ip0GhbtN/",
+   blog:"https://blog.naver.com/seojisub/224512630733"},
+  {no:11, title:"뮤즈로 AI 영상 만들기", desc:"글자 카드 대신 장면을 새로 만들어 넣었습니다.", cat:["AI 활용"], tool:"뮤즈",
+   reel:"https://www.instagram.com/seojisub/reel/Dg5INZ6qYkR/",
+   blog:"https://blog.naver.com/seojisub/224514930311"},
+  {no:12, title:"1897 목포 시간 발명대", desc:"목포를 걸으며 배우는 3D 게임입니다. 설치 없이 열립니다.", cat:["수업자료","3D·웹앱"], tool:"트리포 AI",
+   reel:"https://www.instagram.com/seojisub/reel/Dhhy3R1BEoN/",
+   blog:"https://blog.naver.com/seojisub/224531771363"},
+  {no:13, title:"유치원에 간 산타 선생님", desc:"유치원에서 산타 의뢰가 들어온 날입니다.", cat:[], tool:"",
+   reel:"https://www.instagram.com/seojisub/reel/DhStqpbK_Ox/",
+   blog:"https://blog.naver.com/seojisub/224528515745"},
+];
